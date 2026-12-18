@@ -1,0 +1,164 @@
+:root {
+  --brand-primary: #173b2e;
+  --brand-primary-hover: #1d5038;
+  --brand-primary-soft: #285d43;
+  --brand-accent: #d7ed9f;
+  --brand-accent-ink: #193e31;
+
+  --canvas: #f7f8f6;
+  --surface: #ffffff;
+  --surface-subtle: #f4f6f3;
+  --border: #e8ece8;
+  --border-strong: #cdd7ce;
+
+  --ink-strong: #193e31;
+  --ink: #39483e;
+  --ink-muted: #65756c;
+
+  --success: #286346;
+  --success-bg: #edf6ed;
+  --warning: #b36b2c;
+  --warning-bg: #fbf2e7;
+  --danger: #b5473c;
+  --danger-bg: #fbf0eb;
+
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #e6ebe7;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.op-shell {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 40px rgba(13, 36, 27, 0.1);
+}
+
+.op-header {
+  background: var(--brand-primary);
+  color: #fff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--brand-accent); color: var(--brand-accent-ink);
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+  gap: 6px;
+}
+
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 10px;
+  padding: 11px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.tab-btn.active { background: var(--brand-primary); color: #fff; }
+
+.content { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.scanner-box {
+  background: #10241c;
+  color: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  border: 2px dashed var(--brand-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--ink-strong); }
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-size: 15px;
+  min-height: 48px;
+}
+.input:focus { outline: 2px solid var(--brand-primary-soft); border-color: var(--brand-primary-soft); }
+
+.btn-lg {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary { background: var(--brand-primary); color: #fff; }
+.btn-accent { background: var(--brand-accent); color: var(--brand-accent-ink); }
+.btn-secondary { background: var(--surface-subtle); color: var(--ink-strong); border: 1px solid var(--border-strong); }
+
+.pts-preview {
+  background: var(--success-bg);
+  color: var(--success);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+.toast {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  background: var(--brand-primary); color: #fff;
+  padding: 11px 18px; border-radius: 12px; font-size: 13px; font-weight: 700;
+  z-index: 60; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
